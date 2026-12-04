@@ -11,6 +11,7 @@ Use this skill to produce and iteratively update a strategy kernel:
 2. Guiding Policy
 3. Solution Selection when materially different approaches remain
 4. Coherent Actions after an approach is selected
+5. Execution Plan, in the same response as Coherent Actions
 
 ## Choose the Response Path
 
@@ -49,7 +50,7 @@ Ask the user only for decisions, preferences, priorities, tradeoffs, constraints
 4. For a visible Diagnosis, describe the problem and relevant causes, facts, constraints, unknowns, assumptions, scope, and challenges. Do not include a Goal or Success Criteria section.
 5. Produce or update a concise, consolidated response. Keep applicable sections distinct, combine overlapping points, and omit empty or unhelpful sections.
 6. If multiple materially different, credible solution approaches remain, use `references/solution-selection.md` to compare them and select or recommend one before drafting Coherent Actions. If the choice depends on an unresolved user-owned tradeoff, ask the user.
-7. Add Coherent Actions when requested or appropriate, based on the selected approach. Put target outcomes and acceptance criteria there when useful.
+7. Add Coherent Actions when requested or appropriate, based on the selected approach. Put target outcomes and acceptance criteria there when useful. Follow them with the Execution Plan per `references/execution-plan.md`.
 8. Before finalizing, use `references/adversarial-review.md` to check that the actions support the selected approach and remain consistent with the Diagnosis and Guiding Policy. Revise the reasoning or actions if a decision-relevant challenge breaks the chain.
 9. If implementation seems like the next step, present the plan and stop. Do not change files until the user has reviewed the plan and then explicitly asks you to implement it.
 
@@ -63,15 +64,18 @@ Ask the user only for decisions, preferences, priorities, tradeoffs, constraints
 - Omit Guiding Policy when no useful direction or decision rule follows from the Diagnosis or request.
 - Prefer the simplest viable solution.
 
-## Grill Rule
+## Open Decisions
 
-Use `grill-me` before non-trivial coherent actions or architecture decisions.
-
-When using `grill-me`, resolve each question in this order:
+Before non-trivial coherent actions or architecture decisions, list the open
+decisions as a numbered list, each with a recommended answer. Resolve each in
+this order:
 
 1. If the codebase can answer it, inspect the codebase and answer from evidence.
 2. If only the user can answer it, ask the user and include a recommended answer.
 3. Use the resolved answer to update the diagnosis, guiding policy, coherent actions, or architecture.
+
+When the user asks to go through decisions one by one, present one decision,
+wait for the answer, then present the next.
 
 ## Reference Files
 
@@ -82,11 +86,19 @@ Read only the files needed for the user's request:
 - `references/guiding-policy.md`: Read when the user asks what should be done next, asks for strategy, or the diagnosis needs a decision rule.
 - `references/solution-selection.md`: Read when multiple materially different solution approaches remain and must be compared before Coherent Actions.
 - `references/coherent-actions.md`: Read when the user asks for next steps, an implementation plan, sequencing, validation, owners, or handoff-ready actions.
+- `references/execution-plan.md`: Read whenever Coherent Actions are written; it turns them into slices grouped into parallel waves.
 - `references/adversarial-review.md`: Read when comparing solution approaches or drafting/revising Coherent Actions; pressure-test the options before selection and check action coherence.
 - `references/architecture.md`: Read when the user requests architecture, or when coherent actions require creating or materially changing architecture.
 
 ## Response Format
 
+- Open with the recommendation in one or two sentences; supporting sections follow.
+- Fit the response on one screen, excluding diagrams. Cut evidence that does not change a decision.
+- Define every domain term, code name, or acronym in one line on first use, or do not use it.
+- Show any flow, dependency, or architecture as a fenced `mermaid` diagram by default.
+- Scope the plan to what the user asked for. Name adjacent work in one line; do not plan it.
+- Before stating that a document or file contains something, quote the line.
+- End with numbered open decisions, each with a recommended answer, when any remain.
 - Use only applicable sections.
 - Omit empty sections.
 - Consolidate repeated points while preserving the distinction between Diagnosis, Guiding Policy, Solution Selection, and Coherent Actions.

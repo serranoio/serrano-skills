@@ -1,6 +1,6 @@
 # Strategy Kernel
 
-An agent skill for diagnosing a problem, setting a guiding policy, selecting a solution when alternatives matter, and turning the selected approach into coherent actions.
+An agent skill for diagnosing a problem, setting a guiding policy, selecting a solution when alternatives matter, and turning the selected approach into coherent actions and an execution plan.
 
 ## Workflow
 
@@ -8,6 +8,7 @@ An agent skill for diagnosing a problem, setting a guiding policy, selecting a s
 2. **Guiding Policy** — set direction and decision criteria when they help.
 3. **Solution Selection** — compare materially different approaches and pressure-test the choice when alternatives remain.
 4. **Coherent Actions** — plan actions after selecting or recommending an approach.
+5. **Execution Plan** — turn the actions into slices of buildable work, each with its proof, grouped into waves that can run in parallel.
 
 The skill consolidates repeated points, applies the Jaded Architect tone, and uses a focused adversarial review to challenge decision-changing assumptions without turning every response into an exhaustive debate.
 
@@ -22,3 +23,7 @@ Ask your agent to use the Strategy Kernel skill to diagnose a problem, choose am
 > Use strategy-kernel to help me decide what to build next and form a coherent action plan.
 
 See [SKILL.md](strategy-kernel/SKILL.md) for the workflow and [references/](strategy-kernel/references/) for supporting guidance.
+
+## License
+
+[MIT](LICENSE)
