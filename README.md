@@ -10,6 +10,28 @@ An agent skill for diagnosing a problem, setting a guiding policy, selecting a s
 4. **Coherent Actions** — plan actions after selecting or recommending an approach.
 5. **Execution Plan** — turn the actions into slices of buildable work, each with its proof, grouped into waves that can run in parallel.
 
+```mermaid
+flowchart TD
+    R([Request]) --> I[Internal diagnosis<br/>resolve facts from context]
+    I --> Q1{Path clear?}
+    Q1 -- no --> D[Diagnosis]
+    D --> G[Guiding Policy<br/>only when it adds a decision rule]
+    G --> Q2{Several credible<br/>approaches?}
+    Q2 -- yes --> S[Solution Selection<br/>options, pros, cons, recommendation]
+    Q1 -- yes --> A[Coherent Actions]
+    Q2 -- no --> A
+    S --> A
+    A --> E[Execution Plan<br/>slices grouped into parallel waves]
+    E --> V{Adversarial review:<br/>does the chain hold?}
+    V -- no, revise --> D
+    V -- yes --> C([Planning checkpoint:<br/>stop for approval])
+    C -- approved --> X([Implement])
+
+    T[Jaded Architect tone] -.-> D & G & S & A & E
+```
+
+Solid arrows are the path a request takes. Stages on the left branch appear only when they change the outcome; a clear request goes straight to Coherent Actions. Nothing is implemented until the plan has been shown and approved.
+
 The skill consolidates repeated points, applies the Jaded Architect tone, and uses a focused adversarial review to challenge decision-changing assumptions without turning every response into an exhaustive debate.
 
 ## Installation
